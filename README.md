@@ -27,12 +27,12 @@
 
 ### 模組架構
 ```
-📦 ecom-assistant
-├── 🌐 ecom-assistant-api      # REST API 控制器與 Web 配置
-├── 🧠 ecom-assistant-core     # 核心業務邏輯（依賴所有模組）
-├── 🗄️ ecom-assistant-db       # 資料庫實體與服務
-├── 🤖 ecom-assistant-ai       # AI 服務與 ETL 處理
-└── 📋 ecom-assistant-common   # 共用資源與 DTO
+📦 ai-assistant
+├── 🌐 ai-assistant-api      # REST API 控制器與 Web 配置
+├── 🧠 ai-assistant-core     # 核心業務邏輯（依賴所有模組）
+├── 🗄️ ai-assistant-db       # 資料庫實體與服務
+├── 🤖 ai-assistant-ai       # AI 服務與 ETL 處理
+└── 📋 ai-assistant-common   # 共用資源與 DTO
 ```
 
 **模組設計原則**：
@@ -95,16 +95,16 @@ docker run -d \
 mvn clean install
 
 # 啟動服務
-mvn spring-boot:run -pl ecom-assistant-api
+mvn spring-boot:run -pl ai-assistant-api
 ```
 
 #### Docker 部署
 ```bash
 # 建立映像檔
-docker build -f docker/Dockerfile -t ecom-assistant .
+docker build -f docker/Dockerfile -t ai-assistant .
 
 # 啟動容器
-docker run --env-file .env -p 8080:8080 --name ecom-assistant ecom-assistant
+docker run --env-file .env -p 8080:8080 --name ai-assistant ai-assistant
 ```
 
 #### 多平台建置 (Apple Silicon)
@@ -115,7 +115,7 @@ docker buildx create --name multiarch-builder --use
 # 多平台建置並推送
  docker buildx build \
   --platform linux/amd64,linux/arm64 \
-  -t willyliang/ecom-assistant:latest \
+  -t willyliang/ai-assistant:latest \
   -f docker/Dockerfile \
   --push .
 ```
@@ -163,7 +163,7 @@ docker buildx create --name multiarch-builder --use
 mvn test
 
 # 執行特定模組測試
-mvn test -pl ecom-assistant-core
+mvn test -pl ai-assistant-core
 
 # 清理與重新建置
 mvn clean install -DskipTests
@@ -350,8 +350,8 @@ logging:
 
 ## 🙋‍♂️ 支援與聯繫
 
-- **Issue 回報**：[GitHub Issues](https://github.com/your-org/ecom-assistant/issues)
-- **功能建議**：[GitHub Discussions](https://github.com/your-org/ecom-assistant/discussions)
+- **Issue 回報**：[GitHub Issues](https://github.com/your-org/ai-assistant/issues)
+- **功能建議**：[GitHub Discussions](https://github.com/your-org/ai-assistant/discussions)
 - **技術支援**：請透過 Issue 或 Discussion 聯繫
 
 ---

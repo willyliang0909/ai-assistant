@@ -8,12 +8,12 @@
 		<version>3.4.5</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>com.ecom.ai</groupId>
-	<artifactId>ecom-assistant</artifactId>
+	<groupId>com.willy.ai</groupId>
+	<artifactId>ai-assistant</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<packaging>pom</packaging>
-	<name>ecom-assistant</name>
-	<description>ai assistant of ecom</description>
+	<name>ai-assistant</name>
+	<description>ai assistant</description>
 	<url/>
 	<licenses>
 		<license/>
@@ -22,11 +22,11 @@
 		<developer/>
 	</developers>
 	<modules>
-		<module>ecom-assistant-db</module>
-		<module>ecom-assistant-api</module>
-		<module>ecom-assistant-ai</module>
-        <module>ecom-assistant-core</module>
-		<module>ecom-assistant-common</module>
+		<module>ai-assistant-db</module>
+		<module>ai-assistant-api</module>
+		<module>ai-assistant-ai</module>
+        <module>ai-assistant-core</module>
+		<module>ai-assistant-common</module>
 	</modules>
 	<scm>
 		<connection/>

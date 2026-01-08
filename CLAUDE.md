@@ -6,11 +6,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is a Spring Boot 3.x AI assistant application built with a multi-module Maven architecture:
 
-- **ecom-assistant-api**: REST API controllers and web configuration (entry point)
-- **ecom-assistant-core**: Core business logic and services, depends on all other modules
-- **ecom-assistant-db**: Database entities, repositories, and data services (Couchbase)
-- **ecom-assistant-ai**: AI-related services including ETL, document processing, and Spring AI integration
-- **ecom-assistant-common**: Shared resources, DTOs, and common utilities
+- **ai-assistant-api**: REST API controllers and web configuration (entry point)
+- **ai-assistant-core**: Core business logic and services, depends on all other modules
+- **ai-assistant-db**: Database entities, repositories, and data services (Couchbase)
+- **ai-assistant-ai**: AI-related services including ETL, document processing, and Spring AI integration
+- **ai-assistant-common**: Shared resources, DTOs, and common utilities
 
 ### Key Technologies
 - Java 21 with Spring Boot 3.4.5
@@ -35,13 +35,13 @@ This is a Spring Boot 3.x AI assistant application built with a multi-module Mav
 mvn clean install
 
 # Run application (from root directory)
-mvn spring-boot:run -pl ecom-assistant-api
+mvn spring-boot:run -pl ai-assistant-api
 
 # Build Docker image
-docker build -f docker/Dockerfile -t ecom-assistant .
+docker build -f docker/Dockerfile -t ai-assistant .
 
 # Multi-platform build (Apple Silicon)
-docker buildx build --platform linux/amd64,linux/arm64 -t willyliang/ecom-assistant:latest .
+docker buildx build --platform linux/amd64,linux/arm64 -t willyliang/ai-assistant:latest .
 ```
 
 ### Environment Setup
@@ -67,7 +67,7 @@ docker run -d --name couchbase-ai --hostname couchbase.local \
 mvn test
 
 # Run tests for specific module
-mvn test -pl ecom-assistant-core
+mvn test -pl ai-assistant-core
 ```
 
 ## Code Organization
@@ -82,15 +82,15 @@ Modules are designed to be non-interdependent. Database entities remain in the d
 - **ETL Pipeline**: Configurable document readers and transformers for AI processing
 
 ### Important Services
-- `ChatService` (ecom-assistant-core): Core chat functionality with RAG and streaming
-- `AiChatController` (ecom-assistant-api): Main chat API controller (replaces deprecated ChatController)
-- `DynamicToolService` (ecom-assistant-core): Tool registration and execution
-- `PermissionService` (ecom-assistant-core): Authorization checks
-- `EtlService` (ecom-assistant-ai): Document processing pipeline
-- `DatasetService` (ecom-assistant-db): Dataset management
+- `ChatService` (ai-assistant-core): Core chat functionality with RAG and streaming
+- `AiChatController` (ai-assistant-api): Main chat API controller (replaces deprecated ChatController)
+- `DynamicToolService` (ai-assistant-core): Tool registration and execution
+- `PermissionService` (ai-assistant-core): Authorization checks
+- `EtlService` (ai-assistant-ai): Document processing pipeline
+- `DatasetService` (ai-assistant-db): Dataset management
 
 ### Configuration
-- Main config: `ecom-assistant-api/src/main/resources/application.yaml`
+- Main config: `ai-assistant-api/src/main/resources/application.yaml`
 - Uses environment variables for sensitive data (API keys, database credentials)
 - File upload directory configurable via `FILE_UPLOAD_DIR`
 
